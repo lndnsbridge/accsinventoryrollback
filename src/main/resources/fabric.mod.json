@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "accsinventoryrollback",
+  "version": "${version}",
+  "name": "ACCSInventoryRollback",
+  "description": "Immutable playerdata backups and selective inventory restoration for ACCS.",
+  "environment": "server",
+  "entrypoints": { "main": ["dev.accs.inventoryrollback.InventoryRollbackMod"] },
+  "mixins": ["accsinventoryrollback.mixins.json"],
+  "depends": { "fabricloader": ">=0.16.14", "minecraft": "1.21.1", "java": ">=21", "fabric-api": "*", "fabric-permissions-api-v0": ">=0.3.1" }
+}

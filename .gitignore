@@ -1,0 +1,43 @@
+# Gradle and build outputs
+.gradle/
+build/
+out/
+gametest-run/
+run/
+logs/
+*.class
+*.jar
+!gradle/wrapper/gradle-wrapper.jar
+
+# Runtime data and local configuration
+*.log
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+.env
+.env.*
+!.env.example
+config/ACCS/inventory-rollback.json
+
+# IDE and operating-system files
+.idea/
+.vscode/
+*.iml
+*.ipr
+*.iws
+.project
+.classpath
+.settings/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Temporary files
+*.tmp
+*.temp
+*.bak
+*.swp
+*~
+

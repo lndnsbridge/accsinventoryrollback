@@ -1,0 +1,65 @@
+plugins { id 'fabric-loom' version '1.10.5' }
+version = project.mod_version
+group = 'dev.accs'
+base { archivesName = 'ACCSInventoryRollback' }
+repositories { mavenCentral(); maven { url = 'https://maven.nucleoid.xyz/' } }
+dependencies {
+    minecraft 'com.mojang:minecraft:1.21.1'
+    mappings 'net.fabricmc:yarn:1.21.1+build.3:v2'
+    modImplementation 'net.fabricmc:fabric-loader:0.16.14'
+    modImplementation 'net.fabricmc.fabric-api:fabric-api:0.116.6+1.21.1'
+    modImplementation include('me.lucko:fabric-permissions-api:0.3.1')
+    ['adventure-api', 'adventure-key', 'adventure-text-minimessage', 'adventure-text-serializer-gson', 'adventure-text-serializer-json', 'adventure-text-serializer-commons'].each {
+        implementation include("net.kyori:${it}:4.26.1")
+    }
+    implementation include('net.kyori:examination-api:1.3.0')
+    implementation include('net.kyori:examination-string:1.3.0')
+    implementation include('net.kyori:option:1.1.0')
+    if (project.hasProperty('accessoriesTestDir')) {
+        modRuntimeOnly files("${project.property('accessoriesTestDir')}/accessories-fabric-1.1.0-beta.53+1.21.1.jar")
+        modRuntimeOnly files("${project.property('accessoriesTestDir')}/owo-lib-0.12.15.4+1.21.jar")
+        runtimeOnly files(zipTree(file("${project.property('accessoriesTestDir')}/owo-lib-0.12.15.4+1.21.jar")).matching { include 'META-INF/jars/*.jar' })
+    }
+}
+processResources {
+    inputs.property 'version', project.version
+    filesMatching('fabric.mod.json') { expand 'version': project.version }
+}
+tasks.withType(JavaCompile).configureEach { options.release = 21 }
+java { toolchain.languageVersion = JavaLanguageVersion.of(21); withSourcesJar() }
+tasks.named('remapJar') { archiveFileName = "ACCSInventoryRollback ${project.version}.jar" }
+tasks.register('rollbackTest', JavaExec) {
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'dev.accs.inventoryrollback.RollbackTest'
+    javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(21) }
+    if (project.hasProperty('playerFixture')) args project.property('playerFixture')
+}
+tasks.named('check') { dependsOn 'rollbackTest' }
+
+// Isolated headless Minecraft tests. This source set is never shipped in the mod JAR.
+sourceSets {
+    gametest {
+        compileClasspath += sourceSets.main.compileClasspath + sourceSets.main.output + sourceSets.test.output
+        runtimeClasspath += sourceSets.main.runtimeClasspath + sourceSets.main.output + sourceSets.test.output
+    }
+}
+loom {
+    mods {
+        accsinventoryrollback { sourceSet sourceSets.main }
+        accsir_tests { sourceSet sourceSets.gametest; sourceSet sourceSets.test }
+    }
+    runs {
+        gameTest {
+            server()
+            name 'Inventory Rollback Game Tests'
+            source sourceSets.gametest
+            runDir 'gametest-run'
+            vmArg '-Dfabric-api.gametest'
+            vmArg '-Dfabric-api.gametest.report-file=../build/gametest-results.xml'
+            vmArg '-Daccsir.item-tests=true'
+            if (project.hasProperty('playerFixture')) vmArg "-Daccsir.fixture=${project.property('playerFixture')}"
+        }
+    }
+}
+tasks.named('compileGametestJava') { dependsOn 'testClasses' }

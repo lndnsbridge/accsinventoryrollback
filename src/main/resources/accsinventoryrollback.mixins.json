@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "dev.accs.inventoryrollback.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": ["PlayerManagerMixin"],
+  "injectors": { "defaultRequire": 1 }
+}

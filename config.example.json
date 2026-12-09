@@ -1,0 +1,20 @@
+{
+  "prefix": "<gold><bold>ACCS</bold></gold><white><bold>InventoryRollback</bold> | </white>",
+  "retention": {
+    "JOIN": 30,
+    "DAILY": 30,
+    "DEATH": 50,
+    "PRE_RESTORE": 30,
+    "MANUAL": 30,
+    "QUIT": 30
+  },
+  "messages": {
+    "copied": "<green>Historical item copied to your inventory.</green>",
+    "confirm": "<yellow>Restore replaces the selected section. Run /accsir confirm <detail> within 60 seconds.</yellow>",
+    "error": "<red><detail></red>",
+    "denied": "<red>You do not have permission to use ACCSInventoryRollback.</red>",
+    "space": "<red>You need an empty main inventory slot for this exact item copy.</red>",
+    "restored": "<green>Restore completed: <detail></green>",
+    "saved": "<green>Backup saved: <detail></green>"
+  }
+}

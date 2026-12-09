@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "accsir_tests",
+  "version": "1.0.0",
+  "name": "ACCSInventoryRollback isolated tests",
+  "environment": "server",
+  "entrypoints": { "fabric-gametest": ["dev.accs.inventoryrollback.RollbackGameTests"] }
+}
